@@ -130,3 +130,25 @@ This repo carries its own plan; prefer it over ad-hoc work:
 3. **`CLAUDE.md`** — the data model and the LLM-stack decision in brief.
 
 These docs encode the plan — but the rules in §1–§7 apply **whether or not** you follow the checklist. An agent working straight from the README still obeys them.
+
+---
+
+## 9. Code documentation — JSDoc
+
+Document all JavaScript/TypeScript code with **JSDoc** ([jsdoc.app](https://jsdoc.app/)). This repo is TypeScript, so types live in the code — JSDoc carries the **intent** the types can't: what a symbol is for, why it exists, and the contract a caller must honor.
+
+**What to document.** Every exported symbol gets a JSDoc block: functions, classes, methods, interfaces/types, and non-obvious fields. Internal helpers get a block when their purpose isn't obvious from the name and signature.
+
+**Tags to use** (see [jsdoc.app](https://jsdoc.app/) for the full dictionary):
+
+- **`@param {Type} name - description`** — one per parameter. Include the type in braces and a hyphen before the description (jsdoc.app style). For TS, the `{Type}` is redundant with the signature but keep it — it renders in generated docs and reads consistently.
+- **`@returns {Type} description`** — what comes back and what it means (omit for `void`/trivial getters).
+- **`@throws {Error} condition`** — every error path a caller must handle. One tag per distinct throw.
+- **`@typedef` / `@property`** — document object-shaped types and each of their fields.
+- **`@example`** — a runnable snippet for anything with a non-obvious call shape (tools, the agent, fixtures).
+- **`@class` / `@classdesc`** — class purpose, separate from the constructor.
+- **`{@link Symbol}`** — cross-reference related symbols instead of restating them.
+
+**Style.** Lead with a one-line summary sentence, then a blank line, then tags. Say *why*, not just *what* the signature already shows. Keep it proportional — a one-line `/** ... */` is fine for a trivial helper; reserve full tag blocks for real surface area.
+
+`src/tests/fakeChatModel.ts` is the reference example of this style in the repo.

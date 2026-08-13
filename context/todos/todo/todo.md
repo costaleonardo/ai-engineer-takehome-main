@@ -18,8 +18,8 @@ Derived from `context/PRD.md`. Ordered phases; check items off as built. Section
 - [x] Add **Vitest** dev dep + `"test": "vitest run"` script (watch via `vitest`) — AGENTS.md §3 — installed `vitest` (dev); `package.json` scripts: `test`=`vitest run`, `test:watch`=`vitest`. Verified: `vitest run` executes (empty suite → "No test files found", green-baseline handled at line 22).
 - [x] Test-location convention: colocate `*.test.ts` beside source — AGENTS.md §3 — added `vitest.config.ts` with `include: ["src/**/*.test.ts"]`; tsconfig `include: src/**/*.ts` already covers colocated tests for typecheck. Verified: `vitest run` reports `include: src/**/*.test.ts`; `npm run typecheck` clean.
 - [x] Model-mock helper/fixture so unit tests never hit the network — AGENTS.md §2/§3 — added `src/tests/fakeChatModel.ts`: `FakeChatModel` (BaseChatModel subclass) replays scripted `AIMessage[]` in order verbatim (content + tool_calls), no network/key; `bindTools` no-op preserves script for agent wiring; `.calls[]` records inputs for grounding assertions; helpers `toolCallMessage`/`textMessage`. LangChain's built-in fakes rejected (`FakeStreamingChatModel` only replays `responses[0]` content + `chunks[0]` tool_calls, no sequential tool-call scripting). TDD: 4 tests seen Red on assertions first, then Green. Verified: `vitest run` 4/4 pass; `npm run typecheck` clean.
-- [ ] Confirm `npm run typecheck` clean baseline
-- [ ] Confirm `npm test` green on empty suite before Phase 1 (baseline)
+- [x] Confirm `npm run typecheck` clean baseline — `tsc --noEmit` clean.
+- [x] Confirm `npm test` green before Phase 1 (baseline) — suite now non-empty (fixture tests); `vitest run` 4/4 pass.
 
 ## Phase 1 — Data layer · `src/data/load.ts` (§5)
 

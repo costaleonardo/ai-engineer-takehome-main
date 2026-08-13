@@ -8,7 +8,7 @@ Derived from `context/PRD.md`. Ordered phases; check items off as built. Section
 
 ## Phase 0 — Setup
 
-- [ ] Install runtime deps: `langchain`, `@langchain/openai`, `@langchain/core`, `js-yaml`, `zod`, `dotenv`
+- [x] Install runtime deps: `langchain`, `@langchain/openai`, `@langchain/core`, `js-yaml`, `zod`, `dotenv`
 - [ ] Install dev deps: `@types/js-yaml`
 - [ ] Add `dotenv` load from `context/.env` at boot (§10)
 - [ ] Fail-fast with clear message if `OPENAI_API_KEY` absent (§10)

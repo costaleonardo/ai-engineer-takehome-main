@@ -1,3 +1,4 @@
+import "./config/env.js";
 import Fastify from "fastify";
 
 const app = Fastify({ logger: true });

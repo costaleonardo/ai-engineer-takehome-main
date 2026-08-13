@@ -16,7 +16,7 @@ Derived from `context/PRD.md`. Ordered phases; check items off as built. Section
 - [x] Fail-fast with clear message if `OPENAI_API_KEY` absent (§10) — guard in `src/config/env.ts` after dotenv load; `console.error` + `process.exit(1)`. Verified: blank key → message + exit 1; key present → boots clean; `npm run typecheck` clean.
 - [x] Read `OPENAI_MODEL` (default `gpt-4o`), `PORT` (3000), `HOST` (0.0.0.0) — exported `env` object in `src/config/env.ts`; `server.ts` consumes `env.port`/`env.host`. Verified: `npm run typecheck` clean.
 - [x] Add **Vitest** dev dep + `"test": "vitest run"` script (watch via `vitest`) — AGENTS.md §3 — installed `vitest` (dev); `package.json` scripts: `test`=`vitest run`, `test:watch`=`vitest`. Verified: `vitest run` executes (empty suite → "No test files found", green-baseline handled at line 22).
-- [ ] Test-location convention: colocate `*.test.ts` beside source — AGENTS.md §3
+- [x] Test-location convention: colocate `*.test.ts` beside source — AGENTS.md §3 — added `vitest.config.ts` with `include: ["src/**/*.test.ts"]`; tsconfig `include: src/**/*.ts` already covers colocated tests for typecheck. Verified: `vitest run` reports `include: src/**/*.test.ts`; `npm run typecheck` clean.
 - [ ] Model-mock helper/fixture so unit tests never hit the network — AGENTS.md §2/§3
 - [ ] Confirm `npm run typecheck` clean baseline
 - [ ] Confirm `npm test` green on empty suite before Phase 1 (baseline)

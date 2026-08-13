@@ -14,3 +14,10 @@ if (!process.env.OPENAI_API_KEY) {
   );
   process.exit(1);
 }
+
+export const env = {
+  openaiApiKey: process.env.OPENAI_API_KEY,
+  openaiModel: process.env.OPENAI_MODEL ?? "gpt-4o",
+  port: Number(process.env.PORT ?? 3000),
+  host: process.env.HOST ?? "0.0.0.0",
+} as const;
